@@ -16,7 +16,9 @@
 
 	// load the Blender export (static/models/FlyingV.glb)
 	let model = $state.raw(null);
-	new GLTFLoader().load(modelUrl, (g) => (model = g));
+	$effect(() => {
+		new GLTFLoader().load(modelUrl, (g) => (model = g));
+	});
 
 	let spin = $state();
 	let rotY = 0;
