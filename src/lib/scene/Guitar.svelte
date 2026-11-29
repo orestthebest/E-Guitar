@@ -31,7 +31,6 @@
 	let armBox = $state(null);
 	let woodTex = null;
 	let boardTex = null;
-	let tortoise = null;
 	let layout = null;
 	let flake = null;
 	let smudge = null;
@@ -86,38 +85,12 @@
 	let explodeVis = $state(0);
 	let N = {};
 
-	function makeTortoise() {
-		const c = document.createElement('canvas');
-		c.width = c.height = 512;
-		const g = c.getContext('2d');
-		g.fillStyle = '#2a0d05';
-		g.fillRect(0, 0, 512, 512);
-		for (let i = 0; i < 260; i++) {
-			const x = Math.random() * 512,
-				y = Math.random() * 512,
-				r = 8 + Math.random() * 46;
-			const grd = g.createRadialGradient(x, y, 0, x, y, r);
-			const hue = 18 + Math.random() * 16;
-			grd.addColorStop(0, `hsla(${hue},85%,${30 + Math.random() * 22}%,0.85)`);
-			grd.addColorStop(1, `hsla(${hue},80%,10%,0)`);
-			g.fillStyle = grd;
-			g.beginPath();
-			g.ellipse(x, y, r * 1.8, r * 0.7, Math.random() * 0.6 - 0.3, 0, Math.PI * 2);
-			g.fill();
-		}
-		const t = new THREE.CanvasTexture(c);
-		t.colorSpace = THREE.SRGBColorSpace;
-		t.wrapS = t.wrapT = THREE.RepeatWrapping;
-		t.flipY = false;
-		return t;
-	}
 
 	function setup(scene, nodes, materials) {
 		N = nodes;
 		M = materials;
 		woodTex = M.Body_Finish?.map ?? null;
 		boardTex = M.Fretboard?.map ?? null;
-		tortoise = makeTortoise();
 		scene.traverse((o) => {
 			const m = o;
 			if (m.isMesh) {
@@ -396,13 +369,11 @@
 				white: '#ece9e0',
 				black: '#151515',
 				cream: '#e9dcc0',
-				tortoise: '#ffffff',
 				pearl: '#ffffff'
 			};
 			pg.color.set(gmap[c.guard] ?? '#ece9e0');
-			pg.map =
-				c.guard === 'tortoise' ? tortoise : c.guard === 'pearl' ? (M.Inlays?.map ?? null) : null;
-			pg.clearcoat = c.guard === 'pearl' || c.guard === 'tortoise' ? 0.8 : 0.3;
+			pg.map = c.guard === 'pearl' ? (M.Inlays?.map ?? null) : null;
+			pg.clearcoat = c.guard === 'pearl' ? 0.8 : 0.3;
 			pg.roughness = c.guard === 'pearl' ? 0.18 : 0.28;
 			pg.needsUpdate = true;
 			col(M.Pickguard_Edge, c.guard === 'black' ? '#d9d5cc' : '#141414');

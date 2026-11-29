@@ -89,12 +89,7 @@ export const GUARDS = [
 	{ id: 'white', label: 'White', price: 0, swatch: '#ece9e0' },
 	{ id: 'black', label: 'Black', price: 0, swatch: '#141414' },
 	{ id: 'cream', label: 'Cream', price: 40, swatch: '#e9dcc0' },
-	{
-		id: 'tortoise',
-		label: 'Tortoise',
-		price: 60,
-		swatch: 'radial-gradient(circle at 30% 30%, #c2621e 0 18%, #3a1206 45%, #7a3410 70%)'
-	},
+
 	{
 		id: 'pearl',
 		label: 'White pearloid',
