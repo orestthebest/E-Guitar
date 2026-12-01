@@ -85,7 +85,6 @@
 	let explodeVis = $state(0);
 	let N = {};
 
-
 	function setup(scene, nodes, materials) {
 		N = nodes;
 		M = materials;
