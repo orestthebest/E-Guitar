@@ -383,11 +383,11 @@
 		if (hf) {
 			hf.color.set('#020202');
 			hf.metalness = 0;
-			hf.roughness = 0.5;
-			hf.clearcoat = 0.6;
-			hf.clearcoatRoughness = 0.08;
-			hf.envMapIntensity = 0.12;
-			hf.specularIntensity = 0.4;
+			hf.roughness = 0.3;
+			hf.clearcoat = 1;
+			hf.clearcoatRoughness = 0.05;
+			hf.envMapIntensity = 0.25;
+			hf.specularIntensity = 0.15;
 		}
 		// knobs
 		const k = M.Knobs;
