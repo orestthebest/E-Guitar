@@ -46,10 +46,10 @@
 	</button>
 
 	<nav
-		class="mx-auto flex max-w-[calc(100vw-min(420px,34vw)-420px)] [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-full glass p-1 max-[900px]:fixed max-[900px]:top-[72px] max-[900px]:right-2 max-[900px]:left-2 max-[900px]:m-0 max-[900px]:max-w-none"
+		class="mx-auto flex min-w-0 [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-full glass p-1 max-[900px]:fixed max-[900px]:top-[72px] max-[900px]:right-2 max-[900px]:left-2 max-[900px]:m-0 max-[900px]:max-w-none"
 		aria-label="Camera views"
 	>
-		{#each Object.entries(VIEWS).filter(([id]) => id !== 'explode') as [id, v] (id)}
+		{#each Object.entries(VIEWS).filter(([id]) => id !== 'explode' && id !== 'stickers') as [id, v] (id)}
 			<button
 				class={[
 					'rounded-full px-3.5 py-2 whitespace-nowrap',

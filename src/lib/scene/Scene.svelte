@@ -81,8 +81,9 @@
 			h = size.current.height;
 		const desk = w > 900;
 		const tx = ui.mode === 'build' && desk ? Math.min(420, w * 0.34) / 2 : 0;
-		const ty = !desk ? (ui.mode === 'build' ? h * 0.2 : h * 0.1) : 0;
-		const zoomGoal = desk ? 1 : ui.mode === 'hero' ? 0.74 : 0.85;
+		// phone: centre the guitar between the top bar (~120px) and the panel (bottom 46%)
+		const ty = !desk ? (ui.mode === 'build' ? h / 2 - (120 + h * 0.54 - 8) / 2 : h * 0.1) : 0;
+		const zoomGoal = desk ? 1 : ui.mode === 'hero' ? 0.74 : 0.52;
 		camera.zoom += (zoomGoal - camera.zoom) * Math.min(1, dt * 4);
 		offX += (tx - offX) * Math.min(1, dt * 4);
 		offY += (ty - offY) * Math.min(1, dt * 4);
